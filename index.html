@@ -1,10 +1,293 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091321"><meta name="description" content="Blair Page — NASA Mission Intelligence, a source-grounded RAG engineering project for historical mission archive exploration."><title>NASA Mission Intelligence | Blair Page</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><style>
 :root{--red:#fc3d21;--blue:#a9d8ff;--ink:#080d16}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#f7f9fc;font:16px/1.65 Arial,Helvetica,sans-serif}a{color:var(--blue)}header,main,footer{max-width:1440px;margin:auto;padding:24px 5vw}header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid #344150}.brand{display:flex;align-items:center;gap:14px;letter-spacing:.14em;font-size:15px;font-weight:800}.brand img{width:58px}nav{display:flex;gap:24px;flex-wrap:wrap}nav a{text-decoration:none;font-size:13px;color:white;font-weight:700}nav a:hover{color:var(--blue)}.hero{min-height:570px;padding:95px 4vw 80px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 80% 50%,#243c58,transparent 65%),#101a28;border-bottom:4px solid var(--red);overflow:hidden}.hero:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#ffffff60 1px,transparent 1px);background-size:83px 97px;opacity:.35}.eyebrow{color:#a9d8ff;letter-spacing:.18em;font:700 11px/1.5 monospace;text-transform:uppercase}h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.045em}h1{font-size:clamp(48px,6.4vw,100px);margin:20px 0}h2{font-size:clamp(28px,3.2vw,48px);margin:12px 0 24px}p{color:#c0cbd8;max-width:78ch}.btn,button{display:inline-block;background:var(--red);color:white;border:1px solid var(--red);padding:13px 19px;text-decoration:none;font-weight:750;cursor:pointer;margin:4px 4px 4px 0}.outline{background:transparent;border:1px solid #8392a4;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.panel{background:#111c2a;border:1px solid #344355;padding:26px;position:relative}.panel:hover{border-color:#91b8d7}.metric{font-size:44px;color:#fff;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.track{height:5px;background:#29384a;overflow:hidden}.fill{height:100%;background:var(--blue)}section{padding:54px 0;border-top:1px solid #344150}.orbit{width:100%;max-height:430px}small,.muted{color:#b2c0d0}select{width:100%;background:#080d16;color:#fff;padding:16px;border:1px solid #65768b;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d16;padding:22px;border-left:3px solid var(--red);color:#c2def3}#answer{white-space:pre-wrap}footer{border-top:1px solid #344150;color:#b2c0d0;font-size:13px}.mission img{width:100%;height:220px;object-fit:cover;background:#1c2a3a;display:block}.mission{padding:0;overflow:hidden}.mission .inside{padding:24px}.mission h2{font-size:34px}.status{display:flex;gap:30px;flex-wrap:wrap;padding:18px 0;font:12px monospace;color:#b5c6d7;border-bottom:1px solid #344150}.status b{color:white}.hero .eyebrow:before{content:'■ ';color:var(--red)}:focus-visible{outline:3px solid #a9d8ff;outline-offset:4px}@media(max-width:760px){.hero{grid-template-columns:1fr;padding:45px 20px;min-height:0}.orbit{max-height:280px}nav{gap:12px}header,main,footer{padding:20px}.status{gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
- .brand{letter-spacing:.095em;font-size:16px;line-height:1.25}.brand small{font:10px/1.5 monospace;letter-spacing:.12em}.brand img{width:64px}.hero{background:radial-gradient(ellipse at 78% 45%,#1d3853 0%,#101c2b 35%,#080d16 75%);border:1px solid #344150;border-bottom:3px solid var(--red)}.hero-insignia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;padding:35px 20px;border:1px solid #45647f;background:repeating-linear-gradient(0deg,transparent 0 39px,#a9d8ff0b 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#a9d8ff0b 39px 40px);box-shadow:inset 0 0 65px #080d16aa}.hero-insignia img{width:min(64%,230px);filter:drop-shadow(0 0 25px #9bd5ff30)}.insignia-title{text-align:center;font-size:clamp(22px,3vw,39px);font-weight:900;letter-spacing:.12em;line-height:1.1;margin-top:22px}.insignia-sub{font:10px monospace;letter-spacing:.14em;color:var(--blue);margin-top:12px;text-align:center}.orbit-label{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;font:10px monospace;color:#a9d8ff}.orbit-label.bottom{top:auto;bottom:12px}.panel{background:linear-gradient(145deg,#142233,#0e1723);border-top:2px solid #49647d}.mission{border-top:2px solid var(--red)}.btn:hover{filter:brightness(1.15)}@media(max-width:760px){.hero-insignia{min-height:350px}.brand img{width:52px}}.console label{display:block;margin:14px 0 6px;font:700 12px monospace;color:var(--blue);text-transform:uppercase;letter-spacing:.12em}.pathway{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}.pathway span{border:1px solid #45647f;padding:12px;font:12px monospace;color:var(--blue);background:#091321}.console pre{line-height:1.9}</style><style>
-#mission-video-toggle{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:20px;z-index:1001;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;padding:0;margin:0;background:linear-gradient(145deg,#253d55,#091321);border:1px solid #a9d8ff;color:#fff;box-shadow:0 5px 25px #0009;transition:transform .2s,border-color .2s}#mission-video-toggle:hover{transform:scale(1.08);border-color:#fc3d21}#mission-video-panel{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));left:20px;width:min(380px,calc(100vw - 40px));z-index:1000;background:#101a28;border:1px solid #45647f;border-top:2px solid #fc3d21;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px #000b}#mission-video-panel[hidden]{display:none}#mission-video-panel .video-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;color:#a9d8ff;font:700 11px monospace;letter-spacing:.12em}#mission-video-close{background:transparent;border:0;margin:0;padding:5px 10px;font-size:22px;color:white}#mission-video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0}#mission-video-panel .video-link{display:block;padding:8px 12px;font-size:12px}@media(prefers-reduced-motion:reduce){#mission-video-toggle{transition:none}}
-</style></head><body><header><div class="brand"><img src="favicon.svg" alt="Mission Intelligence orbital insignia"><span>MISSION INTELLIGENCE<br><small>RESEARCH SYSTEMS / BLAIR PAGE</small></span></div><nav><a href="#missions">Missions</a><a href="#architecture">Architecture</a><a href="#objectives">Objectives</a><a href="#explore">Explore</a><a href="#run">Run locally</a><a href="https://blairyfairy.github.io/BlairPage/">Portfolio</a></nav></header><main><div class="status"><span>MISSION CONTROL / RESEARCH SYSTEMS</span><span>ARCHIVE <b>03 MISSIONS</b></span><span>INTELLIGENCE <b>RAG SYSTEM</b></span><span>INDEPENDENT RESEARCH PROJECT</span></div><div class="hero"><div><div class="eyebrow">Historical archives / Applied intelligence</div><h1>NASA Mission<br>Intelligence</h1><p>Historical mission records transformed into a searchable, source-grounded question answering system. Built with Python, OpenAI, ChromaDB, RAGAS and Streamlit.</p><a class="btn" href="#explore">Explore mission intelligence</a> <a class="btn outline" href="README.md">Technical documentation</a></div><div class="hero-insignia"><div class="orbit-label">FLIGHT SYSTEMS / 01 <span>✦</span></div><img src="favicon.svg" alt="Mission Intelligence spacecraft and orbital insignia"><div class="insignia-title">MISSION<br>INTELLIGENCE</div><div class="insignia-sub">ARCHIVE · RETRIEVAL · ANALYSIS</div><div class="orbit-label bottom">1969 — 1986 <span>03 / MISSIONS</span></div></div></div><section id="missions"><div class="eyebrow">Historical archive / 1969–1986</div><h2>Explore the missions</h2><div class="grid"><article class="panel mission"><img src="assets/mission-01.svg" alt="Original schematic illustration for Apollo 11"><div class="inside"><div class="eyebrow">Archive 01</div><h2>Apollo 11</h2><p>Lunar landing, crew operations and mission history.</p><a href="https://www.nasa.gov/mission/apollo-11/">NASA mission reference ↗</a></div></article><article class="panel mission"><img src="assets/mission-02.svg" alt="Original schematic illustration for Apollo 13"><div class="inside"><div class="eyebrow">Archive 02</div><h2>Apollo 13</h2><p>Mission operations, engineering and archival records.</p><a href="https://www.nasa.gov/mission/apollo-13/">NASA mission reference ↗</a></div></article><article class="panel mission"><img src="assets/mission-03.svg" alt="Original schematic illustration for Challenger"><div class="inside"><div class="eyebrow">Archive 03</div><h2>Challenger</h2><p>Shuttle mission history and investigation archives.</p><a href="https://www.nasa.gov/mission/sts-51l/">NASA mission reference ↗</a></div></article></div></section><section id="architecture"><div class="eyebrow">System design</div><h2>From archive to answer</h2><div class="grid"><div class="panel"><b>01 / Ingest</b><p>Configurable overlapping text windows and OpenAI embeddings.</p><a href="embedding_pipeline.py">Pipeline source</a></div><div class="panel"><b>02 / Retrieve</b><p>Persistent ChromaDB, mission metadata and configurable top-k similarity search.</p><a href="rag_client.py">Retrieval source</a></div><div class="panel"><b>03 / Generate</b><p>Evidence-scoped prompts, bounded history and numbered citations.</p><a href="llm_client.py">LLM source</a></div><div class="panel"><b>04 / Evaluate</b><p>RAGAS metrics and Streamlit interaction.</p><a href="ragas_evaluator.py">Evaluator</a> · <a href="chat.py">Chat source</a></div></div></section><section id="objectives"><div class="eyebrow">Mission directive / System objectives</div><h2>Intelligence built on evidence.</h2><div class="grid"><article class="panel"><div class="eyebrow">01 / Discover</div><h3>Search historical archives</h3><p>Transform mission transcripts and technical records into searchable semantic representations.</p></article><article class="panel"><div class="eyebrow">02 / Understand</div><h3>Connect questions to evidence</h3><p>Retrieve relevant passages by mission and construct source-attributed context for natural-language answers.</p></article><article class="panel"><div class="eyebrow">03 / Trust</div><h3>Ground every response</h3><p>Use citations, uncertainty handling and RAGAS quality evaluation to support transparent research.</p></article></div></section><section id="explore"><div class="eyebrow">Research console / Query planner</div><h2>Choose your mission.</h2><div class="panel console"><label for="mission">Mission archive</label><select id="mission"><option>Apollo 11</option><option>Apollo 13</option><option>Challenger</option></select><label for="question">Research question</label><select id="question"></select><div class="eyebrow" style="margin-top:24px">Query pathway</div><div class="pathway"><span>01 / Query</span><span>02 / Retrieve</span><span>03 / Context</span><span>04 / Generate</span></div><pre id="plan" aria-live="polite"></pre><p>This interactive planner illustrates the retrieval workflow. Launch the Python application to search the archives and generate live answers.</p><a class="btn" href="#run">Launch instructions</a></div></section><section id="run"><h2>Run the complete application</h2><p>GitHub Pages hosts this static showcase. The live Python backend runs locally or on a Python-capable host. Configure your own API key securely and follow the README compatibility steps before evaluation.</p><pre>python -m pip install -r requirements.txt
+ .brand{letter-spacing:.095em;font-size:16px;line-height:1.25}.brand small{font:10px/1.5 monospace;letter-spacing:.12em}.brand img{width:64px}.hero{background:radial-gradient(ellipse at 78% 45%,#1d3853 0%,#101c2b 35%,#080d16 75%);border:1px solid #344150;border-bottom:3px solid var(--red)}.hero-insignia{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px;padding:35px 20px;border:1px solid #45647f;background:repeating-linear-gradient(0deg,transparent 0 39px,#a9d8ff0b 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#a9d8ff0b 39px 40px);box-shadow:inset 0 0 65px #080d16aa}.hero-insignia img{width:min(64%,230px);filter:drop-shadow(0 0 25px #9bd5ff30)}.insignia-title{text-align:center;font-size:clamp(22px,3vw,39px);font-weight:900;letter-spacing:.12em;line-height:1.1;margin-top:22px}.insignia-sub{font:10px monospace;letter-spacing:.14em;color:var(--blue);margin-top:12px;text-align:center}.orbit-label{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;font:10px monospace;color:#a9d8ff}.orbit-label.bottom{top:auto;bottom:12px}.panel{background:linear-gradient(145deg,#142233,#0e1723);border-top:2px solid #49647d}.mission{border-top:2px solid var(--red)}.btn:hover{filter:brightness(1.15)}@media(max-width:760px){.hero-insignia{min-height:350px}.brand img{width:52px}}.console label{display:block;margin:14px 0 6px;font:700 12px monospace;color:var(--blue);text-transform:uppercase;letter-spacing:.12em}.pathway{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}.pathway span{border:1px solid #45647f;padding:12px;font:12px monospace;color:var(--blue);background:#091321}.console pre{line-height:1.9}</style></head><body><header><div class="brand"><img src="favicon.svg" alt="Mission Intelligence orbital insignia"><span>MISSION INTELLIGENCE<br><small>RESEARCH SYSTEMS / BLAIR PAGE</small></span></div><nav><a href="#missions">Missions</a><a href="#architecture">Architecture</a><a href="#objectives">Objectives</a><a href="#explore">Explore</a><a href="#run">Run locally</a><a href="https://blairyfairy.github.io/BlairPage/">Portfolio</a></nav></header><main><div class="status"><span>MISSION CONTROL / RESEARCH SYSTEMS</span><span>ARCHIVE <b>03 MISSIONS</b></span><span>INTELLIGENCE <b>RAG SYSTEM</b></span><span>INDEPENDENT RESEARCH PROJECT</span></div><div class="hero"><div><div class="eyebrow">Historical archives / Applied intelligence</div><h1>NASA Mission<br>Intelligence</h1><p>Historical mission records transformed into a searchable, source-grounded question answering system. Built with Python, OpenAI, ChromaDB, RAGAS and Streamlit.</p><a class="btn" href="#explore">Explore mission intelligence</a> <a class="btn outline" href="README.md">Technical documentation</a></div><div class="hero-insignia"><div class="orbit-label">FLIGHT SYSTEMS / 01 <span>✦</span></div><img src="favicon.svg" alt="Mission Intelligence spacecraft and orbital insignia"><div class="insignia-title">MISSION<br>INTELLIGENCE</div><div class="insignia-sub">ARCHIVE · RETRIEVAL · ANALYSIS</div><div class="orbit-label bottom">1969 — 1986 <span>03 / MISSIONS</span></div></div></div><section id="missions"><div class="eyebrow">Historical archive / 1969–1986</div><h2>Explore the missions</h2><div class="grid"><article class="panel mission"><img src="assets/mission-01.svg" alt="Original schematic illustration for Apollo 11"><div class="inside"><div class="eyebrow">Archive 01</div><h2>Apollo 11</h2><p>Lunar landing, crew operations and mission history.</p><a href="https://www.nasa.gov/mission/apollo-11/">NASA mission reference ↗</a></div></article><article class="panel mission"><img src="assets/mission-02.svg" alt="Original schematic illustration for Apollo 13"><div class="inside"><div class="eyebrow">Archive 02</div><h2>Apollo 13</h2><p>Mission operations, engineering and archival records.</p><a href="https://www.nasa.gov/mission/apollo-13/">NASA mission reference ↗</a></div></article><article class="panel mission"><img src="assets/mission-03.svg" alt="Original schematic illustration for Challenger"><div class="inside"><div class="eyebrow">Archive 03</div><h2>Challenger</h2><p>Shuttle mission history and investigation archives.</p><a href="https://www.nasa.gov/mission/sts-51l/">NASA mission reference ↗</a></div></article></div></section><section id="architecture"><div class="eyebrow">System design</div><h2>From archive to answer</h2><div class="grid"><div class="panel"><b>01 / Ingest</b><p>Configurable overlapping text windows and OpenAI embeddings.</p><a href="embedding_pipeline.py">Pipeline source</a></div><div class="panel"><b>02 / Retrieve</b><p>Persistent ChromaDB, mission metadata and configurable top-k similarity search.</p><a href="rag_client.py">Retrieval source</a></div><div class="panel"><b>03 / Generate</b><p>Evidence-scoped prompts, bounded history and numbered citations.</p><a href="llm_client.py">LLM source</a></div><div class="panel"><b>04 / Evaluate</b><p>RAGAS metrics and Streamlit interaction.</p><a href="ragas_evaluator.py">Evaluator</a> · <a href="chat.py">Chat source</a></div></div></section><section id="objectives"><div class="eyebrow">Mission directive / System objectives</div><h2>Intelligence built on evidence.</h2><div class="grid"><article class="panel"><div class="eyebrow">01 / Discover</div><h3>Search historical archives</h3><p>Transform mission transcripts and technical records into searchable semantic representations.</p></article><article class="panel"><div class="eyebrow">02 / Understand</div><h3>Connect questions to evidence</h3><p>Retrieve relevant passages by mission and construct source-attributed context for natural-language answers.</p></article><article class="panel"><div class="eyebrow">03 / Trust</div><h3>Ground every response</h3><p>Use citations, uncertainty handling and RAGAS quality evaluation to support transparent research.</p></article></div></section><section id="explore"><div class="eyebrow">Research console / Query planner</div><h2>Choose your mission.</h2><div class="panel console"><label for="mission">Mission archive</label><select id="mission"><option>Apollo 11</option><option>Apollo 13</option><option>Challenger</option></select><label for="question">Research question</label><select id="question"></select><div class="eyebrow" style="margin-top:24px">Query pathway</div><div class="pathway"><span>01 / Query</span><span>02 / Retrieve</span><span>03 / Context</span><span>04 / Generate</span></div><pre id="plan" aria-live="polite"></pre><p>This interactive planner illustrates the retrieval workflow. Launch the Python application to search the archives and generate live answers.</p><a class="btn" href="#run">Launch instructions</a></div></section><section id="run"><h2>Run the complete application</h2><p>GitHub Pages hosts this static showcase. The live Python backend runs locally or on a Python-capable host. Configure your own API key securely and follow the README compatibility steps before evaluation.</p><pre>python -m pip install -r requirements.txt
 python embedding_pipeline.py --data-path data_text
 python ragas_evaluator.py --dataset evaluation_dataset.txt
-streamlit run chat.py</pre><a class="btn outline" href="README.md">Full setup guide</a> </section></main><footer>© 2026 Blair Page · Independent research project · Not affiliated with or endorsed by NASA. · <a href="https://www.nasa.gov/images/">NASA image archives</a> · <a href="https://www.nasa.gov/nasa-brand-center/">NASA brand guidelines</a></footer><script>const topics={"Apollo 11":["What was the primary mission objective?","Who were the crew members?","How were lunar surface operations documented?"],"Apollo 13":["What challenges did the mission encounter?","How did the lunar module support the crew?","How did Mission Control coordinate the return?"],"Challenger":["What was the mission's purpose?","What do the archives document about the investigation?","What safety lessons emerged?"]};const m=document.getElementById('mission'),q=document.getElementById('question'),p=document.getElementById('plan');function render(){p.textContent=['ARCHIVE FILTER: '+m.value,'QUERY: '+q.value,'RETRIEVAL: Semantic similarity search','OUTPUT: Source-grounded response with citations'].join('\n')}function load(){q.replaceChildren(...topics[m.value].map(x=>new Option(x,x)));render()}m.addEventListener('change',load);q.addEventListener('change',render);load();</script><button id="mission-video-toggle" type="button" aria-label="Open video player" aria-expanded="false" aria-controls="mission-video-panel"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z" fill="currentColor"/></svg></button>
-<aside id="mission-video-panel" hidden aria-label="Video player"><div class="video-head"><span>MISSION INTELLIGENCE / VIDEO</span><button id="mission-video-close" type="button" aria-label="Close video player">×</button></div><div id="mission-video-frame"></div><a class="video-link" href="https://www.youtube.com/watch?v=lNY53tZ2geg" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></aside>
-<script>(()=>{const t=document.getElementById('mission-video-toggle'),p=document.getElementById('mission-video-panel'),f=document.getElementById('mission-video-frame'),c=document.getElementById('mission-video-close');function close(){p.hidden=true;f.replaceChildren();t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','Open video player');t.focus()}function open(){p.hidden=false;const i=document.createElement('iframe');i.title='YouTube video player';i.src='https://www.youtube-nocookie.com/embed/lNY53tZ2geg?autoplay=1&playsinline=1';i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';i.allowFullscreen=true;i.referrerPolicy='strict-origin-when-cross-origin';f.replaceChildren(i);t.setAttribute('aria-expanded','true');t.setAttribute('aria-label','Close video player')}t.addEventListener('click',()=>p.hidden?open():close());c.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden)close()})})();</script></body></html>
+streamlit run chat.py</pre><a class="btn outline" href="README.md">Full setup guide</a> </section></main><footer>© 2026 Blair Page · Independent research project · Not affiliated with or endorsed by NASA. · <a href="https://www.nasa.gov/images/">NASA image archives</a> · <a href="https://www.nasa.gov/nasa-brand-center/">NASA brand guidelines</a></footer><script>const topics={"Apollo 11":["What was the primary mission objective?","Who were the crew members?","How were lunar surface operations documented?"],"Apollo 13":["What challenges did the mission encounter?","How did the lunar module support the crew?","How did Mission Control coordinate the return?"],"Challenger":["What was the mission's purpose?","What do the archives document about the investigation?","What safety lessons emerged?"]};const m=document.getElementById('mission'),q=document.getElementById('question'),p=document.getElementById('plan');function render(){p.textContent=['ARCHIVE FILTER: '+m.value,'QUERY: '+q.value,'RETRIEVAL: Semantic similarity search','OUTPUT: Source-grounded response with citations'].join('\n')}function load(){q.replaceChildren(...topics[m.value].map(x=>new Option(x,x)));render()}m.addEventListener('change',load);q.addEventListener('change',render);load();</script><script>
+/* ==========================================
+   REPLACEMENT — LEFT SIDE FLOATING PLAYER
+   video: lNY53tZ2geg
+   starts CLOSED / no autoplay until button click
+   button cycle:
+   ▶ open muted + play
+   🔊 unmute + play
+   🔇 mute + play
+   ✕ close completely / iframe removed
+   ========================================== */
+(function () {
+  const VIDEO_ID = 'lNY53tZ2geg';
+  const MOBILE_BP = 900;
+
+  const PLAYER_ID = 'left-floating-player-2';
+  const BUTTON_ID = 'left-floating-button-2';
+  const FRAME_ID = 'left-floating-frame-2';
+  const STYLE_ID = 'left-floating-player-style-2';
+
+  function buildSrc(muted) {
+    return (
+      'https://www.youtube.com/embed/' + VIDEO_ID +
+      '?autoplay=1' +
+      '&mute=' + (muted ? '1' : '0') +
+      '&controls=1' +
+      '&loop=1' +
+      '&playlist=' + VIDEO_ID +
+      '&playsinline=1'
+    );
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function removeOld() {
+    document.getElementById(PLAYER_ID)?.remove();
+    document.getElementById(BUTTON_ID)?.remove();
+    document.getElementById(STYLE_ID)?.remove();
+  }
+
+  function injectStyle() {
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      #${PLAYER_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 70px !important;
+        width: 260px !important;
+        height: 150px !important;
+        z-index: 10000 !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.6) !important;
+        background: #000 !important;
+        touch-action: none !important;
+        display: none !important;
+      }
+
+      #${BUTTON_ID} {
+        position: fixed !important;
+        left: 20px !important;
+        bottom: 20px !important;
+        width: 52px !important;
+        height: 52px !important;
+        z-index: 10001 !important;
+        border-radius: 50% !important;
+        border: 1px solid rgba(240,239,244,0.35) !important;
+        background: rgba(58,62,59,0.72) !important;
+        color: #fff !important;
+        cursor: pointer !important;
+        font-size: 1.15rem !important;
+        font-weight: 700 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.45) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+      }
+
+      @media (max-width: 900px) {
+        #${PLAYER_ID} {
+          width: min(260px, calc(100vw - 24px)) !important;
+          max-width: calc(100vw - 24px) !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function create() {
+    removeOld();
+    injectStyle();
+
+    const player = document.createElement('div');
+    player.id = PLAYER_ID;
+
+    const button = document.createElement('button');
+    button.id = BUTTON_ID;
+    button.type = 'button';
+
+    let phase = 'closed';
+    let dragging = false;
+    let startX = 0, startY = 0, originLeft = 0, originTop = 0;
+
+    function updateButtonVisual() {
+      if (phase === 'closed') {
+        button.textContent = '▶';
+        button.setAttribute('aria-label', 'Open and play video');
+        button.setAttribute('title', 'Open and play video');
+      }
+
+      if (phase === 'muted') {
+        button.textContent = '🔊';
+        button.setAttribute('aria-label', 'Unmute video');
+        button.setAttribute('title', 'Unmute video');
+      }
+
+      if (phase === 'unmuted') {
+        button.textContent = '🔇';
+        button.setAttribute('aria-label', 'Mute video');
+        button.setAttribute('title', 'Mute video');
+      }
+
+      if (phase === 'muted-ready-close') {
+        button.textContent = '✕';
+        button.setAttribute('aria-label', 'Close video');
+        button.setAttribute('title', 'Close video');
+      }
+    }
+
+    function renderIframe(muted) {
+      player.innerHTML = `
+        <iframe
+          id="${FRAME_ID}"
+          width="100%"
+          height="100%"
+          src="${buildSrc(muted)}"
+          frameborder="0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      `;
+    }
+
+    function openMuted() {
+      phase = 'muted';
+      player.style.setProperty('display', 'block', 'important');
+      /* Prefer CSS bottom band on open if top was never set usefully. */
+      if (!player.style.top || player.style.top === 'auto') {
+        player.style.left = '20px';
+        player.style.bottom = '70px';
+        player.style.top = 'auto';
+      }
+      renderIframe(true);
+      updateButtonVisual();
+      const rect = player.getBoundingClientRect();
+      placeButton(rect.left, rect.top);
+    }
+
+    function unmute() {
+      phase = 'unmuted';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(false);
+      updateButtonVisual();
+    }
+
+    function muteReadyClose() {
+      phase = 'muted-ready-close';
+      player.style.setProperty('display', 'block', 'important');
+      renderIframe(true);
+      updateButtonVisual();
+    }
+
+    function closeCompletely() {
+      phase = 'closed';
+      player.innerHTML = '';
+      player.style.setProperty('display', 'none', 'important');
+      updateButtonVisual();
+      /* Pin control to bottom-left corner of the viewport. */
+      button.style.left = '20px';
+      button.style.right = 'auto';
+      button.style.bottom = '20px';
+      button.style.top = 'auto';
+    }
+
+    function placeButton(left, top) {
+      /* Closed state: always true bottom-left corner (matches chevron bottom band). */
+      if (phase === 'closed') {
+        button.style.left = '20px';
+        button.style.right = 'auto';
+        button.style.bottom = '20px';
+        button.style.top = 'auto';
+        return;
+      }
+      const rect = player.getBoundingClientRect();
+      button.style.left = left + 'px';
+      button.style.top = (top + rect.height + 8) + 'px';
+      button.style.bottom = 'auto';
+    }
+
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (phase === 'closed') {
+        openMuted();
+        return;
+      }
+
+      if (phase === 'muted') {
+        unmute();
+        return;
+      }
+
+      if (phase === 'unmuted') {
+        muteReadyClose();
+        return;
+      }
+
+      if (phase === 'muted-ready-close') {
+        closeCompletely();
+        return;
+      }
+    });
+
+    function startDrag(x, y) {
+      if (window.innerWidth > MOBILE_BP || phase === 'closed') return;
+      const rect = player.getBoundingClientRect();
+      dragging = true;
+      startX = x;
+      startY = y;
+      originLeft = rect.left;
+      originTop = rect.top;
+    }
+
+    function moveDrag(x, y) {
+      if (!dragging) return;
+
+      const rect = player.getBoundingClientRect();
+      const nextLeft = clamp(originLeft + (x - startX), 8, window.innerWidth - rect.width - 8);
+      const nextTop = clamp(originTop + (y - startY), 8, window.innerHeight - rect.height - 56);
+
+      player.style.left = nextLeft + 'px';
+      player.style.top = nextTop + 'px';
+      player.style.bottom = 'auto';
+
+      placeButton(nextLeft, nextTop);
+    }
+
+    function endDrag() {
+      dragging = false;
+    }
+
+    player.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    player.addEventListener('touchend', endDrag);
+    player.addEventListener('touchcancel', endDrag);
+
+    player.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+    window.addEventListener('mouseup', endDrag);
+
+    document.body.appendChild(player);
+    document.body.appendChild(button);
+
+    if (window.innerWidth <= MOBILE_BP) {
+      /* Park closed player off the default band; button is pinned bottom-left. */
+      const left = 12;
+      const top = Math.max(8, window.innerHeight - 220);
+      player.style.left = left + 'px';
+      player.style.top = top + 'px';
+      player.style.bottom = 'auto';
+    }
+
+    closeCompletely();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', create);
+  } else {
+    create();
+  }
+})();
+</script></body></html>
