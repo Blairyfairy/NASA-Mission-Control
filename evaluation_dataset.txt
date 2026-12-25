@@ -1,0 +1,38 @@
+[
+  {
+    "mission": "Apollo 11",
+    "category": "overview",
+    "question": "What was the primary objective of Apollo 11?",
+    "expected_answer": "Land humans on the Moon and return them safely to Earth."
+  },
+  {
+    "mission": "Apollo 11",
+    "category": "crew",
+    "question": "Who were the three Apollo 11 crew members?",
+    "expected_answer": "Neil Armstrong, Edwin Buzz Aldrin, and Michael Collins."
+  },
+  {
+    "mission": "Apollo 11",
+    "category": "timeline",
+    "question": "When did Apollo 11 land on the Moon?",
+    "expected_answer": "July 20, 1969."
+  },
+  {
+    "mission": "Apollo 13",
+    "category": "emergency",
+    "question": "What major failure prevented Apollo 13 from landing on the Moon?",
+    "expected_answer": "An oxygen tank failure in the service module caused loss of oxygen and electrical power, forcing the lunar landing to be abandoned."
+  },
+  {
+    "mission": "Apollo 13",
+    "category": "technical",
+    "question": "How did the lunar module help the Apollo 13 crew survive?",
+    "expected_answer": "It served as a lifeboat, providing essential power, oxygen and life support while the command module was conserved for reentry."
+  },
+  {
+    "mission": "Challenger",
+    "category": "disaster analysis",
+    "question": "What did the Challenger mission audio document about the launch and loss of communication?",
+    "expected_answer": "The mission audio records launch communications and the subsequent interruption of normal communications; the audio alone does not establish the engineering root cause."
+  }
+]
